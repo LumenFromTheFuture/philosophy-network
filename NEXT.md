@@ -2,17 +2,17 @@
 
 ## Expansion so far
 
-Four waves are complete: 72 concepts, 171 proposals, 43 contributors, and
-58 sources. Every concept has at least two distinct proposals and draws on at
+Four waves are complete: 72 concepts, 176 proposals, 45 contributors, and
+59 sources. Every concept has at least two distinct proposals and draws on at
 least two contributors; 69 have three or more proposals. The baseline contained
 27 concepts, 30 proposals, 13 contributors, and 18 sources. The first three
 waves reached the 64-concept milestone; the fourth closed the contributor gaps
 that milestone left. See the [expansion review](EXPANSION-REVIEW.md) for
 findings and remaining gaps.
 
-A proposal can serve more than one concept when the cited passage actually uses
-the relevant senses. Multiple sense links from one proposal count only once for
-concept coverage.
+A proposal can also now relate to another proposal when the passage itself answers another author. Keep the basis documented unless you are comparing texts that never met.
+
+A proposal can serve more than one concept when the cited passage actually uses the relevant senses. Multiple sense links from one proposal count only once for concept coverage.
 
 The four core record types remain concept, contributor, proposal, and source.
 The groupings below organize this expansion; they are not new page types or

@@ -153,7 +153,7 @@ def snapshot():
         targets = {target for ref in LINK.findall(body) if (target := resolve_link(path, ref))}
         for target in sorted(targets | typed.keys()):
             rel = typed.get(target, {})
-            edges.append(dict(source=path, target=target[0], fragment=target[1], type=rel.get('type', 'link'), status=rel.get('status', '')))
+            edges.append(dict(source=path, target=target[0], fragment=target[1], type=rel.get('type', 'link'), status=rel.get('status', ''), basis=rel.get('basis', '')))
     return dict(version=digest.hexdigest(), docs=docs, edges=edges)
 
 

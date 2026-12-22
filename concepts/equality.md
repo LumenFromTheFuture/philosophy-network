@@ -48,6 +48,7 @@ Equal civic standing for Black Americans, with voting restrictions judged by the
 Related proposals:
 
 - [Civic rights and the demand for respect](../proposals/p043-du-bois-civic-standing.md)
+- [Social equality should not be forced](../proposals/p188-washington-social-equality.md)
 
 ## Equal standing in democratic care ([Tronto](../people/tronto.md))
 

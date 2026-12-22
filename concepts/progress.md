@@ -16,6 +16,7 @@ A gain in shared leisure and relief from burdensome work. More ingenious or prof
 Related proposals:
 
 - [Machinery should lighten common burdens](../proposals/p110-morris-machinery-and-progress.md)
+- [Cast down your bucket where you are](../proposals/p187-washington-cast-down-your-bucket.md)
 
 ## A civilizing narrative under criticism ([Dussel](../people/dussel.md))
 

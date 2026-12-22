@@ -48,6 +48,7 @@ The agreement of what reason proves with what the Law truly means, so that one t
 Related proposals:
 
 - [Truth cannot contradict truth](../proposals/p154-averroes-truth-and-interpretation.md)
+- [Ghazali's charge is not clearly established](../proposals/p185-averroes-ghazali-charge.md)
 
 ## Truth sharpened by collision with error ([Mill](../people/mill.md))
 

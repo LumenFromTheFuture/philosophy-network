@@ -6,7 +6,7 @@ attribution: "editorial-reconstruction"
 form: "argument"
 contributor: "person.mill"
 source: "source.mill-utilitarianism"
-relations: [{"type": "uses-sense", "target": "../concepts/universalization.md#a-rule-all-could-adopt-with-collective-benefit-mill", "status": "editorial-mapping"}]
+relations: [{"type": "uses-sense", "target": "../concepts/universalization.md#a-rule-all-could-adopt-with-collective-benefit-mill", "status": "editorial-mapping"}, {"type": "challenges", "target": "../proposals/p010-kant-universal-law.md", "status": "editorial-mapping", "basis": "documented"}, {"type": "challenges", "target": "../proposals/p037-kant-false-promises.md", "status": "editorial-mapping", "basis": "documented"}, {"type": "challenges", "target": "../proposals/p038-kant-mutual-aid.md", "status": "editorial-mapping", "basis": "documented"}]
 ---
 
 # A universal rule must serve collective interest
@@ -40,5 +40,11 @@ Passage: Chapter I, paragraph discussing Kant’s Metaphysics of Ethics; Chapter
 ## Concept senses
 
 - [Universalization: A rule all could adopt with collective benefit](../concepts/universalization.md#a-rule-all-could-adopt-with-collective-benefit-mill) ([Mill](../people/mill.md))
+
+## Relations to other proposals
+
+- Challenges [Universalizing a principle of action](../proposals/p010-kant-universal-law.md) (documented): Mill says Kant's principle does not show a contradiction, only consequences no one would choose.
+- Challenges [The self-defeat of false promising](../proposals/p037-kant-false-promises.md) (documented): Mill says universalized promising destroys credibility rather than exposing a contradiction.
+- Challenges [Why universal indifference cannot be willed](../proposals/p038-kant-mutual-aid.md) (documented): Mill says the aid example still rests on consequences rather than a contradiction.
 
 [Network index](../INDEX.md)

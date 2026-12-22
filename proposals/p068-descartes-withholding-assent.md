@@ -31,4 +31,8 @@ Passage: Meditation I, opening paragraphs on foundations and withholding assent;
 
 - [Doubt: Suspending assent to what is doubtful](../concepts/doubt.md#suspending-assent-to-what-is-doubtful-descartes) ([Descartes](../people/descartes.md))
 
+## Relations to other proposals
+
+- [David Hume](../proposals/p095-hume-moderate-doubt.md) qualifies this proposal (documented): Hume keeps doubt useful while rejecting the stronger Cartesian suspension of trust.
+
 [Network index](../INDEX.md)

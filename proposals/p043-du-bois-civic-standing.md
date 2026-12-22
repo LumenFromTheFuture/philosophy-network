@@ -6,7 +6,7 @@ attribution: "editorial-reconstruction"
 form: "interpretation"
 contributor: "person.du-bois"
 source: "source.du-bois-souls"
-relations: [{"type": "uses-sense", "target": "../concepts/rights.md#voting-and-civic-standing-du-bois", "status": "editorial-mapping"}, {"type": "uses-sense", "target": "../concepts/power.md#political-influence-exercised-through-the-vote-du-bois", "status": "editorial-mapping"}, {"type": "uses-sense", "target": "../concepts/equality.md#civic-equality-across-the-color-line-du-bois", "status": "editorial-mapping"}, {"type": "uses-sense", "target": "../concepts/recognition.md#how-others-regard-someone-du-bois", "status": "editorial-mapping"}]
+relations: [{"type": "uses-sense", "target": "../concepts/rights.md#voting-and-civic-standing-du-bois", "status": "editorial-mapping"}, {"type": "uses-sense", "target": "../concepts/power.md#political-influence-exercised-through-the-vote-du-bois", "status": "editorial-mapping"}, {"type": "uses-sense", "target": "../concepts/equality.md#civic-equality-across-the-color-line-du-bois", "status": "editorial-mapping"}, {"type": "uses-sense", "target": "../concepts/recognition.md#how-others-regard-someone-du-bois", "status": "editorial-mapping"}, {"type": "agrees-with", "target": "../proposals/p187-washington-cast-down-your-bucket.md", "status": "editorial-mapping", "basis": "documented"}, {"type": "challenges", "target": "../proposals/p188-washington-social-equality.md", "status": "editorial-mapping", "basis": "documented"}]
 ---
 
 # Civic rights and the demand for respect
@@ -39,5 +39,10 @@ Passage: Chapter III, discussion following the demands for the vote, civic equal
 - [Power: Political influence exercised through the vote](../concepts/power.md#political-influence-exercised-through-the-vote-du-bois) ([Du Bois](../people/du-bois.md))
 - [Equality: Civic equality across the color line](../concepts/equality.md#civic-equality-across-the-color-line-du-bois) ([Du Bois](../people/du-bois.md))
 - [Recognition: How others regard someone](../concepts/recognition.md#how-others-regard-someone-du-bois) ([Du Bois](../people/du-bois.md))
+
+## Relations to other proposals
+
+- Agrees with [Cast down your bucket where you are](../proposals/p187-washington-cast-down-your-bucket.md) (documented): Du Bois praises thrift, patience, and industrial training as parts of progress.
+- Challenges [Social equality should not be forced](../proposals/p188-washington-social-equality.md) (documented): Du Bois rejects surrendering rights and apologizing for injustice.
 
 [Network index](../INDEX.md)

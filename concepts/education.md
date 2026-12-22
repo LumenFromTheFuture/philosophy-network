@@ -41,6 +41,7 @@ Education directed toward the development of whole people and Black communities,
 Related proposals:
 
 - [Education beyond earning a living](../proposals/p030-du-bois-education.md)
+- [Cast down your bucket where you are](../proposals/p187-washington-cast-down-your-bucket.md)
 
 ## Learning joined with thought ([Confucius](../people/confucius.md))
 

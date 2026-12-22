@@ -6,7 +6,7 @@ attribution: "editorial-reconstruction"
 form: "interpretation"
 contributor: "person.mencius"
 source: "source.mencius-works"
-relations: [{"type": "uses-sense", "target": "../concepts/human-nature.md#a-tendency-toward-goodness-that-can-be-damaged-mencius", "status": "editorial-mapping"}]
+relations: [{"type": "uses-sense", "target": "../concepts/human-nature.md#a-tendency-toward-goodness-that-can-be-damaged-mencius", "status": "editorial-mapping"}, {"type": "challenges", "target": "../proposals/p186-gaozi-human-nature-water.md", "status": "editorial-mapping", "basis": "documented"}]
 ---
 
 # Human nature and the direction of water
@@ -36,5 +36,9 @@ Passage: 6A2 (Book VI, Part I, chapter 2), exchange with Gaozi about water.
 ## Concept senses
 
 - [Human nature: A tendency toward goodness that can be damaged](../concepts/human-nature.md#a-tendency-toward-goodness-that-can-be-damaged-mencius) ([Mencius](../people/mencius.md))
+
+## Relations to other proposals
+
+- [Gaozi](../proposals/p186-gaozi-human-nature-water.md) challenges this proposal (documented): Mencius says water is not indifferent to up and down, so Gaozi's analogy does not decide the issue.
 
 [Network index](../INDEX.md)

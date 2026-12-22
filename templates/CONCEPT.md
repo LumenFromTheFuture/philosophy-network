@@ -26,6 +26,7 @@ rather than repeating that notice on each concept page.
 
 Each linked proposal must link back to the exact sense.
 When a heading changes, preserve the local ID and update its mapping, Markdown
-links, and relation targets. Do not add HTML anchors.
+links, and relation targets. If a proposal points here with `uses-sense`, update
+the proposal and the concept together. Do not add HTML anchors.
 
 [Record conventions](../SCHEMA.md) · [Example concept](../concepts/virtue.md)

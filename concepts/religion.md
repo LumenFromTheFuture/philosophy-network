@@ -2,12 +2,20 @@
 id: "concept.religion"
 type: "concept"
 status: "provisional"
-senses: {"averroes": "a-law-that-calls-for-rational-reflection-averroes", "eastman": "solitary-communion-without-creed-or-priest-eastman", "feuerbach": "humanitys-indirect-self-knowledge-feuerbach"}
+senses: {"ghazali": "doctrines-opposed-to-the-divine-law-al-ghazali", "averroes": "a-law-that-calls-for-rational-reflection-averroes", "eastman": "solitary-communion-without-creed-or-priest-eastman", "feuerbach": "humanitys-indirect-self-knowledge-feuerbach"}
 ---
 
 # Religion
 
-These passages treat religion as a law that invites inquiry, as solitary communion, and as a mirror of human nature.
+These passages treat religion as a law that invites inquiry, as doctrines judged irreligious, as solitary communion, and as a mirror of human nature.
+
+## Doctrines opposed to the divine law ([al-Ghazali](../people/ghazali.md))
+
+Claims that bodies do not rise again, that God knows only particulars, and that the world is eternal are marked as irreligious because they contradict Islam's doctrines.
+
+Related proposals:
+
+- [The philosophers' three propositions are irreligious](../proposals/p184-ghazali-three-propositions.md)
 
 ## A Law that calls for rational reflection ([Averroes](../people/averroes.md))
 
@@ -16,6 +24,7 @@ The revealed Law of Islam, understood as urging and requiring the study of creat
 Related proposals:
 
 - [Philosophy as reflection on creation](../proposals/p151-averroes-philosophy-and-creation.md)
+- [Ghazali's charge is not clearly established](../proposals/p185-averroes-ghazali-charge.md)
 
 ## Solitary communion without creed or priest ([Eastman](../people/eastman.md))
 

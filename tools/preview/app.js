@@ -9,7 +9,9 @@ const route = (path, fragment='') => '#/' + encodeURI(path) + (fragment ? '#' + 
 const title = path => network.docs.find(d => d.path === path)?.title || path;
 const typeLabels = {concept:'Concept', proposal:'Proposal', person:'Contributor', source:'Source', guide:'Meta'};
 const statusLabels = {draft:'Draft', provisional:'Draft senses', 'passages-inspected':'Cited passages consulted', 'navigation-entry':'Contributor entry', 'editorial-reconstruction':'Draft interpretation', 'editorial-mapping':'Draft link'};
-const relationLabels = {'uses-sense':'Uses sense'};
+const relationLabels = {'uses-sense':'Uses sense', 'agrees-with':'Agrees with', extends:'Extends', clarifies:'Clarifies', qualifies:'Qualifies', challenges:'Challenges'};
+const incomingLabels = {'agrees-with':'Agrees with this proposal', extends:'Extends this proposal', clarifies:'Clarifies this proposal', qualifies:'Qualifies this proposal', challenges:'Challenges this proposal'};
+const basisLabels = {documented:'Documented in the text', editorial:'Editorial comparison'};
 const readable = (value, labels) => labels[value] || value.replace(/[-_]/g, ' ');
 const anchorTitle = (path, fragment) => network.docs.find(d=>d.path===path)?.anchors?.[fragment] || fragment.replace(/[-_]/g, ' ');
 function selection() {
@@ -27,7 +29,7 @@ function browse() {
 function connections(edges, outgoing) {
   return edges.map(e => {
     const path = outgoing ? e.target : e.source;
-    const description = e.type === 'link' ? 'Navigation link' : [readable(e.type,relationLabels),readable(e.status,statusLabels)].filter(Boolean).join(' · ');
+    const description = e.type === 'link' ? 'Navigation link' : [readable(e.type, outgoing ? relationLabels : {...relationLabels, ...incomingLabels}),e.basis ? readable(e.basis,basisLabels) : '',readable(e.status,statusLabels)].filter(Boolean).join(' · ');
     return `<div class="connection"><a href="${escapeHTML(route(path, outgoing ? e.fragment : ''))}">${escapeHTML(title(path))}</a><small>${escapeHTML(description)}${e.fragment ? ' · ' + escapeHTML(anchorTitle(e.target,e.fragment)) : ''}</small></div>`;
   }).join('') || '<p class="hint">No links shown.</p>';
 }

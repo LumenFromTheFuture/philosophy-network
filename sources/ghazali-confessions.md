@@ -21,7 +21,7 @@ The English text in this edition is public domain in the United States, as recor
 
 ## Passages consulted
 
-The opening of “Ghazzali’s Search for Truth” on inherited beliefs and certitude, and “The Subterfuges of the Sophists” on the senses, reason, dreams, and recovery. No independent review of the Arabic is claimed.
+The opening of “Ghazzali’s Search for Truth” on inherited beliefs and certitude, the section on the philosophical sects and the stigma of infidelity, and “The Subterfuges of the Sophists” on the senses, reason, dreams, and recovery. No independent review of the Arabic is claimed.
 
 The check covered these passages and their immediate context. Independent source review is still needed.
 
@@ -30,5 +30,6 @@ The check covered these passages and their immediate context. Independent source
 - [Beliefs inherited from parents and teachers](../proposals/p148-ghazali-inherited-belief.md): “Ghazzali’s Search for Truth,” before “The Subterfuges of the Sophists”: paragraphs beginning “Sufism has no secrets” and “Having noticed how easily.”
 - [Certainty must withstand even a miracle](../proposals/p149-ghazali-certainty.md): “Ghazzali’s Search for Truth,” before “The Subterfuges of the Sophists”: paragraph beginning “Struck with the contradictions.”
 - [Doubting the senses, then reason](../proposals/p150-ghazali-senses-and-reason.md): “The Subterfuges of the Sophists,” paragraphs on the senses, reason, and dreams, read with the account of recovery that follows.
+- [The philosophers' three propositions are irreligious](../proposals/p184-ghazali-three-propositions.md): the section on the philosophical sects and the stigma of infidelity, especially the three propositions beginning “Bodies do not rise again” and “God takes cognisance of universals”.
 
 [Network index](../INDEX.md)

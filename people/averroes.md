@@ -15,6 +15,7 @@ Averroes (Ibn Rushd, 1126–1198) was an Andalusian jurist, physician, and philo
 - [Philosophy as reflection on creation](../proposals/p151-averroes-philosophy-and-creation.md)
 - [Reasoning needs its instruments](../proposals/p152-averroes-instruments-of-reasoning.md)
 - [Learning from earlier inquirers of any creed](../proposals/p153-averroes-earlier-inquirers.md)
+- [Ghazali's charge is not clearly established](../proposals/p185-averroes-ghazali-charge.md)
 - [Truth cannot contradict truth](../proposals/p154-averroes-truth-and-interpretation.md)
 
 ## Sources

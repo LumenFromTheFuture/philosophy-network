@@ -42,4 +42,10 @@ Passage: Section II, Academy 4:421–424, formulation and contrasting examples.
 - [Obligation: A requirement of universal law](../concepts/obligation.md#a-requirement-of-universal-law-kant) ([Kant](../people/kant.md))
 - [Universalization: A principle one can will for everyone](../concepts/universalization.md#a-principle-one-can-will-for-everyone-kant) ([Kant](../people/kant.md))
 
+## Relations to other proposals
+
+- [John Stuart Mill](../proposals/p168-mill-universal-rule-and-collective-interest.md) challenges this proposal (documented): Mill says the principle does not expose a contradiction, only outcomes nobody would want.
+- [Immanuel Kant](../proposals/p037-kant-false-promises.md) extends this proposal (documented): Kant applies the same test to false promising as a concrete case.
+- [Immanuel Kant](../proposals/p038-kant-mutual-aid.md) extends this proposal (documented): Kant applies the same test again to refusing mutual aid.
+
 [Network index](../INDEX.md)

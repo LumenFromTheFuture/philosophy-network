@@ -185,6 +185,82 @@ class NetworkChecks(unittest.TestCase):
         self.change_meta('proposals/first.md', relations=[{'type': 'uses-sense', 'target': [], 'status': None}])
         self.check('Invalid relation: type, target, and status must be nonempty strings')
 
+    def relate(self, kind='challenges', basis='documented', target='first.md', outgoing=None, incoming=None):
+        """Relate the second proposal to the first, with visible items on both pages by default."""
+        meta = check_network.metadata((self.root / 'proposals/second.md').read_text())
+        relation = {'type': kind, 'target': target, 'status': 'editorial-mapping', 'basis': basis}
+        self.change_meta('proposals/second.md', relations=meta['relations'] + [relation])
+        label = check_network.PROPOSAL_RELATIONS.get(kind, kind)
+        if outgoing is None:
+            outgoing = f'- {label.capitalize()} [First]({target}) ({basis}): the second passage answers the first directly.'
+        if incoming is None:
+            incoming = f'- [Second](second.md) {label} this proposal ({basis}).'
+        for name, item in (('second', outgoing), ('first', incoming)):
+            if item:
+                with (self.root / f'proposals/{name}.md').open('a') as file:
+                    file.write(f'\n## Relations to other proposals\n\n{item}\n')
+
+    def test_relation_between_proposals_is_listed_on_both_pages_and_counted(self):
+        self.relate()
+        output = io.StringIO()
+        with redirect_stdout(output):
+            result = check_network.run(report=True)
+        self.assertEqual(result, 0, output.getvalue())
+        summary = json.loads(output.getvalue())
+        self.assertEqual(summary['proposal_relations']['by_type']['challenges'], 1)
+        self.assertEqual(summary['proposal_relations']['documented'], 1)
+        self.assertEqual(summary['proposal_relations']['between_contributors'], 1)
+        self.assertEqual(summary['senses_used_by_several_contributors'], 1)
+        report = (self.root / 'STRUCTURAL-CHECK.md').read_text()
+        self.assertIn('| challenges | 1 | 0 |', report)
+        self.assertIn('Relations between proposals by different contributors: 1 of 1.', report)
+
+    def test_relation_requires_a_reciprocal_item_on_the_target(self):
+        self.relate(incoming='')
+        self.check('proposals/first.md: Relations to other proposals section is missing reciprocal link: proposals/second.md')
+
+    def test_relation_items_must_state_type_basis_and_explanation(self):
+        self.relate(outgoing='- Extends [First](first.md) (editorial).',
+                    incoming='- [Second](second.md) agrees with this proposal (documented).')
+        self.check('item for proposals/first.md must say “challenges” and “(documented)”, then explain',
+                   'reciprocal item for proposals/second.md must say “challenges” and “(documented)”')
+
+    def test_relation_explanation_must_follow_a_colon(self):
+        self.relate(outgoing='- Challenges [First](first.md) (documented).')
+        self.check('then explain the relation after a colon')
+
+    def test_relation_between_proposals_needs_a_known_basis(self):
+        self.relate(basis='likely')
+        self.check('Relation between proposals needs basis "documented" or "editorial"')
+
+    def test_relation_must_target_a_whole_proposal(self):
+        self.relate(target='../concepts/example.md#first-meaning', incoming='')
+        self.check('challenges must target a whole proposal: ../concepts/example.md#first-meaning')
+
+    def test_only_one_relation_to_the_same_proposal(self):
+        self.relate()
+        self.relate(kind='agrees-with', outgoing='', incoming='')
+        self.check('More than one relation to the same proposal: proposals/first.md')
+
+    def test_proposal_cannot_relate_to_itself(self):
+        meta = check_network.metadata((self.root / 'proposals/first.md').read_text())
+        relation = {'type': 'extends', 'target': 'first.md', 'status': 'editorial-mapping', 'basis': 'documented'}
+        self.change_meta('proposals/first.md', relations=meta['relations'] + [relation])
+        with (self.root / 'proposals/first.md').open('a') as file:
+            file.write('\n## Relations to other proposals\n\n- Extends [First](first.md) (documented): it repeats itself here.\n')
+        self.check('A proposal cannot relate to itself')
+
+    def test_relations_section_cannot_list_an_unrelated_proposal(self):
+        with (self.root / 'proposals/first.md').open('a') as file:
+            file.write('\n## Relations to other proposals\n\n- See also [Second](second.md).\n')
+        self.check('Relations to other proposals links a proposal without a relation: proposals/second.md')
+
+    def test_only_relations_between_proposals_take_a_basis(self):
+        meta = check_network.metadata((self.root / 'proposals/first.md').read_text())
+        meta['relations'][0]['basis'] = 'documented'
+        self.change_meta('proposals/first.md', relations=meta['relations'])
+        self.check('Only relations between proposals have a basis')
+
 
 if __name__ == '__main__':
     unittest.main()

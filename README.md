@@ -58,8 +58,8 @@ Three starting points:
 
 ## Project status
 
-The network contains 171 proposals, 72 concept pages, 43 contributor pages,
-and 58 source records. Every concept has at least two distinct proposals and
+The network contains 176 proposals, 72 concept pages, 45 contributor pages,
+and 59 source records. Every concept has at least two distinct proposals and
 draws on at least two contributors; 69 have three or more proposals. The
 [expansion review](EXPANSION-REVIEW.md) records coverage, editorial findings,
 and remaining gaps. All interpretations remain
@@ -83,8 +83,7 @@ it, and reopening it preserves the current search and page-type filter.
 **Meta** includes the index, project documentation, and templates. In
 **Connected pages**, Meta pages are hidden by default; enable **Show Meta** to
 include them in the graph and both incoming and outgoing link lists. The viewer
-remembers this choice across navigation and reloads. Relations have readable labels and
-statuses; ordinary links are labeled as navigation. Sense links jump
+remembers this choice across navigation and reloads. Relations have readable labels and statuses; proposal relations also show a basis and reciprocal items on both pages. Ordinary links are labeled as navigation. Sense links jump
 to their headings. Saved Markdown edits, additions, and deletions appear within
 about two seconds, preserving the current page and search.
 

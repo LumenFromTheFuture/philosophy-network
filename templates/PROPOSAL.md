@@ -17,9 +17,9 @@ backlink from that exact sense. Link a sense only when the cited passage uses,
 proposes, or challenges that meaning; a general association with the topic is
 not enough.
 
-Add an optional **Reasoning** section when the steps behind the interpretation
-need explanation. State the premises and how they work together to reach the
-conclusion. Keep important limits in **Context and limits**.
+Add an optional **Reasoning** section when the steps behind the interpretation need explanation. State the premises and how they work together to reach the conclusion. Keep important limits in **Context and limits**.
+
+Add a visible **Relations to other proposals** section when the passage agrees with, extends, clarifies, qualifies, or challenges another proposal. State the basis in the visible item and make sure the target page shows the reciprocal item.
 
 Where the cited edition is verified as public domain in the United States,
 add **Source excerpt** after the commentary and before **Source and attribution**.

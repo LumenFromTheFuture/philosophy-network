@@ -80,6 +80,7 @@
 ## Philosophers and textual contributors
 
 - [Akṣapāda Gautama](people/gautama.md)
+- [Gaozi](people/gaozi.md)
 - [Al-Ghazali](people/ghazali.md)
 - [Anna Julia Cooper](people/cooper.md)
 - [Aristotle](people/aristotle.md)
@@ -120,6 +121,7 @@
 - [Robin Wall Kimmerer](people/kimmerer.md)
 - [Śāntideva](people/santideva.md)
 - [W. E. B. Du Bois](people/du-bois.md)
+- [Booker T. Washington](people/booker-t-washington.md)
 - [William Morris](people/morris.md)
 - [Zhuangzi](people/zhuangzi.md)
 
@@ -296,6 +298,11 @@
 - [181. Death as one more change](proposals/p181-zhuangzi-death-as-change.md)
 - [182. Trust in testimony rests on experience](proposals/p182-hume-testimony.md)
 - [183. Love as pleasure with the idea of its cause](proposals/p183-spinoza-love.md)
+- [184. The philosophers' three propositions are irreligious](proposals/p184-ghazali-three-propositions.md)
+- [185. Ghazali's charge is not clearly established](proposals/p185-averroes-ghazali-charge.md)
+- [186. Human nature is like willow and water](proposals/p186-gaozi-human-nature-water.md)
+- [187. Cast down your bucket where you are](proposals/p187-washington-cast-down-your-bucket.md)
+- [188. Social equality should not be forced](proposals/p188-washington-social-equality.md)
 
 ## Sources
 
@@ -352,6 +359,7 @@
 - [The Soul of the Indian](sources/eastman-soul-indian.md)
 - [The Souls of Black Folk](sources/du-bois-souls.md)
 - [The Works of Mencius](sources/mencius-works.md)
+- [Up from Slavery: An Autobiography](sources/washington-up-from-slavery.md)
 - [Theaetetus](sources/plato-theaetetus.md)
 - [To the Kālāmas](sources/buddhist-kalama.md)
 - [Utilitarianism](sources/mill-utilitarianism.md)

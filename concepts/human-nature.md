@@ -2,12 +2,20 @@
 id: "concept.human-nature"
 type: "concept"
 status: "provisional"
-senses: {"goodness": "a-tendency-toward-goodness-that-can-be-damaged-mencius", "apparent": "apparent-nature-shaped-by-education-wollstonecraft", "situation": "apparent-inferiority-traced-to-situation-equiano"}
+senses: {"gaozi": "a-nature-that-can-be-shaped-or-directed-gaozi", "goodness": "a-tendency-toward-goodness-that-can-be-damaged-mencius", "apparent": "apparent-nature-shaped-by-education-wollstonecraft", "situation": "apparent-inferiority-traced-to-situation-equiano"}
 ---
 
 # Human nature
 
 Do failures of conduct show what people are by nature, or what has happened to their capacities and circumstances?
+
+## A nature that can be shaped or directed ([Gaozi](../people/gaozi.md))
+
+Human nature is compared with willow wood or with water that can be channeled east or west; nature itself does not settle the question of good and evil.
+
+Related proposals:
+
+- [Human nature is like willow and water](../proposals/p186-gaozi-human-nature-water.md)
 
 ## A tendency toward goodness that can be damaged ([Mencius](../people/mencius.md))
 

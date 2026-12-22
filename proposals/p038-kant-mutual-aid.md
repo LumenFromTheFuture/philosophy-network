@@ -6,7 +6,7 @@ attribution: "editorial-reconstruction"
 form: "interpretation"
 contributor: "person.kant"
 source: "source.kant-groundwork"
-relations: [{"type": "uses-sense", "target": "../concepts/universalization.md#a-principle-one-can-will-for-everyone-kant", "status": "editorial-mapping"}, {"type": "uses-sense", "target": "../concepts/obligation.md#a-requirement-of-universal-law-kant", "status": "editorial-mapping"}, {"type": "uses-sense", "target": "../concepts/responsibility.md#a-duty-to-help-others-kant", "status": "editorial-mapping"}]
+relations: [{"type": "uses-sense", "target": "../concepts/universalization.md#a-principle-one-can-will-for-everyone-kant", "status": "editorial-mapping"}, {"type": "uses-sense", "target": "../concepts/obligation.md#a-requirement-of-universal-law-kant", "status": "editorial-mapping"}, {"type": "uses-sense", "target": "../concepts/responsibility.md#a-duty-to-help-others-kant", "status": "editorial-mapping"}, {"type": "extends", "target": "../proposals/p010-kant-universal-law.md", "status": "editorial-mapping", "basis": "documented"}]
 ---
 
 # Why universal indifference cannot be willed
@@ -38,5 +38,10 @@ Passage: Section II, Academy 4:423–424, fourth example and distinction between
 - [Universalization: A principle one can will for everyone](../concepts/universalization.md#a-principle-one-can-will-for-everyone-kant) ([Kant](../people/kant.md))
 - [Obligation: A requirement of universal law](../concepts/obligation.md#a-requirement-of-universal-law-kant) ([Kant](../people/kant.md))
 - [Responsibility: A duty to help others](../concepts/responsibility.md#a-duty-to-help-others-kant) ([Kant](../people/kant.md))
+
+## Relations to other proposals
+
+- Extends [Universalizing a principle of action](../proposals/p010-kant-universal-law.md) (documented): Kant applies the same test to refusing help as a second concrete case.
+- [John Stuart Mill](../proposals/p168-mill-universal-rule-and-collective-interest.md) challenges this proposal (documented): Mill says the example still rests on consequences rather than contradiction.
 
 [Network index](../INDEX.md)

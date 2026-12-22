@@ -14,6 +14,7 @@ No review is recorded in this template.
 - Full-work link and edition-specific reuse basis verified? Evidence or correction:
 - Short version preserves the intended distinction? Evidence or correction:
 - Context and limits preserve the necessary scope? Evidence or correction:
+- Proposal-to-proposal relations recorded? Basis and reciprocal item verified:
 - Sense descriptions explain the term's meaning in the passage? Proposed changes:
 - Linked entries use consistent language for the same meaning? Proposed changes:
 - Competing defensible interpretation:

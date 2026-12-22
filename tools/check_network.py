@@ -12,7 +12,13 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 RECORD_FOLDERS = {'concepts': 'concept', 'proposals': 'proposal', 'people': 'person', 'sources': 'source'}
 TYPES = set(RECORD_FOLDERS.values())
-RELATIONS = {'uses-sense'}
+SENSE_RELATION = 'uses-sense'
+# Relations between proposals, with the wording that visible list items must use.
+PROPOSAL_RELATIONS = {'agrees-with': 'agrees with', 'extends': 'extends', 'clarifies': 'clarifies',
+                      'qualifies': 'qualifies', 'challenges': 'challenges'}
+RELATIONS = {SENSE_RELATION, *PROPOSAL_RELATIONS}
+BASES = ('documented', 'editorial')
+RELATION_SECTION = 'Relations to other proposals'
 LINK = re.compile(r'(?<!!)\[[^\]\n]+\]\(([^\s)]+)\)')
 
 
@@ -84,6 +90,28 @@ def heading_sections(text, level=2):
 
 def words(text):
     return len(re.findall(r"\b[^\W_]+(?:[’'-][^\W_]+)*\b", visible_text(text)))
+
+
+def list_items(text):
+    """Split a Markdown list into items, joining continuation lines."""
+    items = []
+    for line in text.splitlines():
+        if re.match(r'^\s*[-*+]\s+', line):
+            items.append(re.sub(r'^\s*[-*+]\s+', '', line))
+        elif line.strip() and items:
+            items[-1] += ' ' + line.strip()
+    return items
+
+
+def relation_item_states(item, label, basis, explained=False):
+    """Check that a visible list item names the relation and its basis, outside link labels."""
+    rest = LINK.sub(' ', item).lower()
+    if label not in rest or (basis and f'({basis})' not in rest):
+        return False
+    if explained:
+        _, colon, explanation = rest.partition(':')
+        return bool(colon) and words(explanation) >= 5
+    return True
 
 
 def without_fenced_code(text):
@@ -180,8 +208,10 @@ def run(report=False, min_proposals_per_concept=1):
     visible_links = {p: LINK.findall(without_fenced_code(body)) for p, body in bodies.items()}
     visible_targets = {p: linked_targets(p, body) for p, body in bodies.items()}
     mapped_senses = {}
+    proposal_relations = {}
     for p, meta in records.items():
         mapped_senses[p] = set()
+        proposal_relations[p] = {}
         relations = meta.get('relations', [])
         if not isinstance(relations, list):
             error(p, 'Relations must be a list')
@@ -196,11 +226,27 @@ def run(report=False, min_proposals_per_concept=1):
                 error(p, 'Unknown relation type')
                 continue
             if meta.get('type') != 'proposal':
-                error(p, 'Uses-sense relations must originate from a proposal')
+                error(p, 'Relations must originate from a proposal')
             q = target(p, relation['target'])
             if relation['target'] not in visible_links[p]:
                 error(p, 'Machine-readable relation lacks visible link')
             fragment = unquote(urlsplit(relation['target']).fragment)
+            if relation['type'] in PROPOSAL_RELATIONS:
+                if relation.get('basis') not in BASES:
+                    error(p, 'Relation between proposals needs basis "documented" or "editorial"')
+                if fragment or q is None or records.get(q, {}).get('type') != 'proposal':
+                    error(p, f'{relation["type"]} must target a whole proposal: {relation["target"]}')
+                    continue
+                if q == p:
+                    error(p, 'A proposal cannot relate to itself')
+                    continue
+                if q in proposal_relations[p]:
+                    error(p, f'More than one relation to the same proposal: {q.relative_to(ROOT)}')
+                    continue
+                proposal_relations[p][q] = (relation['type'], relation.get('basis'))
+                continue
+            if 'basis' in relation:
+                error(p, 'Only relations between proposals have a basis')
             senses = records.get(q, {}).get('senses', {})
             if (records.get(q, {}).get('type') != 'concept' or not isinstance(senses, dict)
                     or fragment not in senses.values()):
@@ -210,6 +256,11 @@ def run(report=False, min_proposals_per_concept=1):
             content = heading_sections(files[q]).get(fragment, ('', ''))[1]
             if not any(back == p for back, _ in linked_targets(q, content)):
                 error(p, 'Concept sense lacks a backlink to proposal')
+
+    incoming = {p: {} for p in records}
+    for p, related in proposal_relations.items():
+        for q, value in related.items():
+            incoming[q][p] = value
 
     assignments = {}
     for p, meta in records.items():
@@ -259,6 +310,26 @@ def run(report=False, min_proposals_per_concept=1):
             for q, fragment in sense_links:
                 if records.get(q, {}).get('type') == 'concept' and (q, fragment) not in mapped_senses[p]:
                     error(p, f'Concept senses link lacks a uses-sense relation: {q.relative_to(ROOT)}#{fragment}')
+            items = [(item, {q for q, _ in linked_targets(p, item)})
+                     for item in list_items(section(bodies[p], RELATION_SECTION))]
+            for direction, related in (('outgoing', proposal_relations[p]), ('incoming', incoming[p])):
+                for q, (kind_, basis) in sorted(related.items()):
+                    label, name = PROPOSAL_RELATIONS[kind_], q.relative_to(ROOT)
+                    candidates = [item for item, linked in items if q in linked]
+                    if not candidates:
+                        error(p, f'{RELATION_SECTION} section is missing '
+                                 f'{"related proposal" if direction == "outgoing" else "reciprocal link"}: {name}')
+                    elif direction == 'outgoing' and not any(
+                            relation_item_states(item, label, basis, explained=True) for item in candidates):
+                        error(p, f'{RELATION_SECTION} item for {name} must say “{label}” and “({basis})”, '
+                                 'then explain the relation after a colon')
+                    elif direction == 'incoming' and not any(
+                            relation_item_states(item, label, basis) for item in candidates):
+                        error(p, f'{RELATION_SECTION} reciprocal item for {name} must say “{label}” and “({basis})”')
+            expected = set(proposal_relations[p]) | set(incoming[p])
+            for q in sorted({q for _, linked in items for q in linked}):
+                if records.get(q, {}).get('type') == 'proposal' and q not in expected:
+                    error(p, f'{RELATION_SECTION} links a proposal without a relation: {q.relative_to(ROOT)}')
         elif kind == 'concept':
             senses = meta.get('senses')
             if (not isinstance(senses, dict) or not senses
@@ -312,14 +383,29 @@ def run(report=False, min_proposals_per_concept=1):
     def stats(values):
         return {'min': min(values), 'median': statistics.median(values), 'max': max(values)}
     coverage = list(map(len, concept_proposals.values()))
+    sense_users = {}
+    for proposal, mappings in mapped_senses.items():
+        for mapping in mappings:
+            sense_users.setdefault(mapping, set()).add(records[proposal].get('contributor'))
+    shared_senses = sum(len(users) > 1 for users in sense_users.values())
+    relation_counts = Counter(value for related in proposal_relations.values() for value in related.values())
+    relation_total = sum(relation_counts.values())
+    between = sum(records[p].get('contributor') != records[q].get('contributor')
+                  for p, related in proposal_relations.items() for q in related)
     summary = {'records': dict(sorted(counts.items())), 'senses': sense_count, 'local_links': link_count,
                'proposals_per_concept': {**stats(coverage),
                    'at_least_two': sum(n >= 2 for n in coverage),
                    'at_least_three': sum(n >= 3 for n in coverage)},
+               'senses_used_by_several_contributors': shared_senses,
+               'proposal_relations': {'total': relation_total,
+                   'by_type': {kind: sum(n for (k, _), n in relation_counts.items() if k == kind)
+                               for kind in PROPOSAL_RELATIONS},
+                   **{basis: sum(n for (_, b), n in relation_counts.items() if b == basis) for basis in BASES},
+                   'between_contributors': between},
                'short_version_words': stats(short_counts), 'with_context_words': stats(with_context_counts)}
     if report:
         out = '# Structural check\n\nStatus: passed. Generated by `python3 tools/check_network.py --report`.\n\n'
-        out += 'Checks cover record-folder requirements, metadata and IDs, local links and anchors, reciprocal sense mappings, visible citations, and contributor/source lists. External URLs are not checked by this script.\n\n'
+        out += 'Checks cover record-folder requirements, metadata and IDs, local links and anchors, reciprocal sense mappings, reciprocal relations between proposals, visible citations, and contributor/source lists. External URLs are not checked by this script.\n\n'
         out += '| Record type | Count |\n| --- | ---: |\n'
         for kind, count in sorted(counts.items()):
             out += f'| {kind} | {count} |\n'
@@ -336,7 +422,13 @@ def run(report=False, min_proposals_per_concept=1):
             label = visible_text(title[1]) if title else concept.stem
             contributors = {records[p].get('contributor') for p in proposals}
             out += f'| {label} | {len(proposals)} | {len(contributors)} |\n'
-        out += '\n'
+        out += f'\nSenses used by proposals from more than one contributor: {shared_senses} of {sense_count}.\n\n'
+        out += '## Relations between proposals\n\n'
+        out += 'Each relation states what one proposal’s passage does to another proposal’s claim. A documented relation rests on a passage that itself addresses the other author or position; an editorial relation is a comparison made by the editors. These counts do not show that either interpretation is correct.\n\n'
+        out += '| Relation | Documented | Editorial |\n| --- | ---: | ---: |\n'
+        for kind in PROPOSAL_RELATIONS:
+            out += f'| {kind} | {relation_counts[(kind, "documented")]} | {relation_counts[(kind, "editorial")]} |\n'
+        out += f'\nRelations between proposals by different contributors: {between} of {relation_total}.\n\n'
         out += 'Structural checks do not assess philosophical accuracy.\n'
         (ROOT / 'STRUCTURAL-CHECK.md').write_text(out, encoding='utf-8')
     print(json.dumps(summary, indent=2))

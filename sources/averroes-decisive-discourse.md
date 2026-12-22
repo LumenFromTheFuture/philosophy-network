@@ -21,7 +21,7 @@ The English text in this edition is public domain in the United States, as recor
 
 ## Passages consulted
 
-The opening argument that the Law requires rational study of creation, the passages on learning from earlier inquirers, and the passage on truth and interpretation. The volume’s other treatises were not consulted. No independent review of the Arabic is claimed.
+The opening argument that the Law requires rational study of creation, the passages on learning from earlier inquirers, the passage on Ghazali's charge of infidelity and the later correction about God's knowledge of particulars, and the passage on truth and interpretation. The volume’s other treatises were not consulted. No independent review of the Arabic is claimed.
 
 The check covered these passages and their immediate context. Independent source review is still needed.
 
@@ -30,6 +30,8 @@ The check covered these passages and their immediate context. Independent source
 - [Philosophy as reflection on creation](../proposals/p151-averroes-philosophy-and-creation.md): Opening paragraph of the Decisive Discourse.
 - [Reasoning needs its instruments](../proposals/p152-averroes-instruments-of-reasoning.md): Second and third paragraphs of the Decisive Discourse, read with the paragraph on innovation that follows.
 - [Learning from earlier inquirers of any creed](../proposals/p153-averroes-earlier-inquirers.md): Paragraphs beginning “One cannot maintain that this kind of reasoning is an innovation” and “Now, such is the case.”
+- [Ghazali's charge is not clearly established](../proposals/p185-averroes-ghazali-charge.md): paragraph beginning “If it be maintained that one does not become an unbeliever” and the later correction about God's knowledge of particulars.
 - [Truth cannot contradict truth](../proposals/p154-averroes-truth-and-interpretation.md): Paragraph beginning “As this Law is true,” read with the two paragraphs that follow.
+
 
 [Network index](../INDEX.md)

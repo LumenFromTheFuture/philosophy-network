@@ -1,4 +1,4 @@
-# Record conventions, version 0.9
+# Record conventions, version 1.0
 
 The Markdown files are the authoritative version. Records use relative links
 and stable identifiers. Links to headings must be updated when those headings
@@ -104,25 +104,28 @@ the mapping and links in both directions.
 
 ## Relationships
 
-Each relation contains `type`, `target`, and `status`. Targets are relative
-paths, optionally with a heading fragment. Every relation also has a visible Markdown
-link. The preview displays readable labels while preserving the stored types.
+Each relation contains `type`, `target`, and `status`. Proposal-to-proposal relations also carry a `basis`, which is `documented` or `editorial`. Targets are relative paths, optionally with a heading fragment. Every relation also has a visible Markdown link. Proposal-to-proposal relations use the visible section `## Relations to other proposals` on both pages. The preview displays readable labels while preserving the stored types.
 
 | Stored type | Reader label | Meaning |
 | --- | --- | --- |
 | uses-sense | Uses sense | A proposal is linked to a particular sense; this can include examining or challenging that sense. |
+| agrees-with | Agrees with | A proposal accepts the other's claim. |
+| extends | Extends | A proposal widens the other's claim to a new case, domain, or consequence. |
+| clarifies | Clarifies | A proposal sharpens the other's claim with a distinction or definition. |
+| qualifies | Qualifies | A proposal accepts the other's claim only within limits or under a condition. |
+| challenges | Challenges | A proposal disputes the other's claim, premise, or reasoning. |
 
-Links record the interpretation; they do not establish logical validity or
-soundness. Add a relation type only with a precise use and an example.
+Proposal-to-proposal relations use `basis: "documented"` when the text itself answers the other proposal and `basis: "editorial"` when the editors compare texts that never met. Links record the interpretation; they do not establish logical validity or soundness. Add a relation type only with a precise use and an example.
 
 ## Citation and navigation consistency
 
 A proposal's `Source and attribution` section must visibly link to its declared
 source and contributor. Its `Concept senses` section must link to each declared
 sense relationship, and every sense link in that section must have a matching
-`uses-sense` relation. Each concept sense's proposal links must reciprocate those
-relations to that exact sense. A broader thematic connection alone does not
-establish that a proposal uses the sense.
+`uses-sense` relation. Each proposal's `Relations to other proposals` section
+must visibly link to every declared proposal relation, and every such relation
+must have a reciprocal item on the target page. A broader thematic connection
+alone does not establish that one proposal relates to another.
 
 A contributor's `Proposals` and `Sources` sections list the records that name
 that contributor in their metadata. A Source visibly links to its declared
@@ -199,6 +202,7 @@ perspectives or justify a relationship that the cited passage does not support.
 
 The checker verifies record-folder metadata, identifiers, references, local links
 and heading fragments, sense mappings and links in both directions, visible
-citations, contributor/source navigation lists, required sections, and relation
-targets. It reports record and word counts. It does not assess philosophical
-truth, source fidelity, external link availability, or reader understanding.
+citations, contributor/source navigation lists, required sections, relation
+bases, and reciprocal proposal relations. It reports record and word counts.
+It does not assess philosophical truth, source fidelity, external link availability,
+or reader understanding.
